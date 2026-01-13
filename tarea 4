@@ -1,0 +1,131 @@
+function Historia() {
+  return (
+    <div className="container my-4">
+      <h2 className="mb-4 text-center">Historia de la Gastronomía</h2>
+
+      <div className="row justify-content-center">
+        <div className="col-md-8 text-black">
+          <p>
+            La gastronomía ha evolucionado junto con la humanidad. Desde recetas
+            tradicionales transmitidas de generación en generación hasta la
+            industrialización moderna de los alimentos, la comida refleja la
+            cultura, historia y costumbres de cada sociedad. Hoy en día, los
+            platillos se adaptan a nuevos gustos, tecnologías y estilos de vida,
+            manteniendo vivas sus raíces.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Historia;
+
+function Comidas() {
+  return (
+    <div className="container my-4">
+      <h2 className="mb-4 text-center">Comidas Populares</h2>
+
+      <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+
+        <div className="col d-flex">
+          <div className="card bg-secondary text-white shadow-sm w-100">
+            <img
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349"
+              className="card-img-top"
+              alt="Hamburguesa"
+            />
+            <div className="card-body">
+              <h5 className="card-title">Hamburguesa</h5>
+              <p className="card-text">
+                Platillo icónico compuesto por carne, pan y diversos ingredientes
+                como queso, lechuga y tomate. Popular en todo el mundo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col d-flex">
+          <div className="card bg-secondary text-white shadow-sm w-100">
+            <img
+              src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe"
+              className="card-img-top"
+              alt="Pizza"
+            />
+            <div className="card-body">
+              <h5 className="card-title">Pizza</h5>
+              <p className="card-text">
+                De origen italiano, se prepara con masa, salsa de tomate, queso
+                y una gran variedad de ingredientes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col d-flex">
+          <div className="card bg-secondary text-white shadow-sm w-100">
+            <img
+              src="https://images.unsplash.com/photo-1553621042-f6e147245754"
+              className="card-img-top"
+              alt="Sushi"
+            />
+            <div className="card-body">
+              <h5 className="card-title">Sushi</h5>
+              <p className="card-text">
+                Platillo japonés preparado con arroz sazonado y pescado o
+                vegetales, conocido por su presentación y sabor.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+export default Comidas;
+
+import { NavLink } from "react-router-dom";
+
+function Navbar() {
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div className="container">
+        <span className="navbar-brand">Food World</span>
+
+        <div className="navbar-nav">
+          <NavLink className="nav-link" to="/historia">
+            Historia
+          </NavLink>
+
+          <NavLink className="nav-link" to="/comidas">
+            Comidas
+          </NavLink>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Historia from "./pages/Historia";
+import Comidas from "./pages/Comidas";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+
+      <Routes>
+        <Route path="/historia" element={<Historia />} />
+        <Route path="/comidas" element={<Comidas />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
